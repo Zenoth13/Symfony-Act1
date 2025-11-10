@@ -5,7 +5,15 @@ security:
     # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
 
     providers:
-        users_in_memory: { memory: null }
+        users_in_memory:
+            memory:
+                users:
+                    admin:
+                        password: '$2y$13$g4LVYW9a.3dCl5j0wKjDPeHkMA4By5kOmreilUj5UH.a3C2KoLpmO' 
+                        roles: ['ROLE_ADMIN','ROLE_USER']
+                    user:
+                        password: '$2y$13$g4LVYW9a.3dCl5j0wKjDPeHkMA4By5kOmreilUj5UH.a3C2KoLpmO'
+                        roles: ['ROLE_USER']
         
     firewalls:
         dev:
@@ -14,7 +22,7 @@ security:
         main:
             lazy: true
             provider: users_in_memory
-
+            http_basic: ~
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#the-firewall
 
